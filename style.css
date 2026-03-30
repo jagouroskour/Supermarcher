@@ -1,0 +1,378 @@
+/* ============================================================
+   public/css/style.css
+   Supermarché AutoDrive 2.0
+   ============================================================ */
+
+/* --- Reset & base ----------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background: url('/supermarche/public/img/fond.jpg') center/cover no-repeat fixed;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: #1565c0; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --- Header ----------------------------------------------- */
+.site-header {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #1565c0 100%);
+    color: #fff;
+    padding: 16px 24px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.3);
+}
+.header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+/* Titre centré quand pas de client connecté */
+.site-title {
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: .5px;
+}
+.site-title-center {
+    width: 100%;
+    text-align: center;
+}
+/* Spacer symétrique pour centrer le titre quand client connecté */
+.header-spacer {
+    flex: 1;
+}
+.header-client {
+    font-size: 0.88rem;
+    flex: 1;
+    text-align: right;
+}
+.header-client a { color: #90caf9; }
+.header-client a:hover { color: #fff; }
+
+/* --- Hero ------------------------------------------------- */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35));
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    /* Pas de margin-top car il est dans main-content */
+}
+
+.hero::before { display: none; }
+
+/* Motif de petites icônes en CSS */
+.hero::after {
+    content: '🥦 🍎 🥛 🥩 🛒 🧴 🍊 🥖 🧀 🍗 🥕 🧃';
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 8px;
+    opacity: .25;
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+.hero-overlay { display: none; } /* géré par pseudo-éléments */
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    z-index: 1;
+}
+
+.hero-titre {
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 800;
+    text-shadow: 0 2px 12px rgba(0,0,0,.6);
+    margin-bottom: 12px;
+    line-height: 1.2;
+}
+
+.hero-sous-titre {
+    color: #e3f2fd;
+    font-size: 1.1rem;
+    font-weight: 400;
+    text-shadow: 0 1px 6px rgba(0,0,0,.5);
+    letter-spacing: .5px;
+}
+
+/* --- Main ------------------------------------------------- */
+.main-content {
+    flex: 1;
+    width: 100%;
+}
+
+/* Conteneur centré pour les pages intérieures */
+.page-inner {
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+/* --- Footer ----------------------------------------------- */
+.site-footer {
+    background: #1a237e;
+    color: #cfd8dc;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.85rem;
+    margin-top: auto;
+}
+
+/* --- Alertes flash ---------------------------------------- */
+.alert {
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+.alert-succes { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+.alert-erreur { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+
+/* --- Boutons ---------------------------------------------- */
+.btn {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+    transition: opacity .15s;
+}
+.btn:hover { opacity: .85; text-decoration: none; }
+
+.btn-principal  { background: #1565c0; color: #fff; }
+.btn-secondaire { background: #37474f; color: #fff; }
+.btn-admin      { background: #6a1b9a; color: #fff; }
+.btn-danger     { background: #c62828; color: #fff; }
+.btn-sm {
+    display: inline-block;
+    width: auto;
+    padding: 8px 16px;
+    font-size: .9rem;
+}
+
+/* --- Menu principal accueil ------------------------------- */
+.accueil { text-align: center; padding: 30px 0; }
+.accueil h2 { font-size: 1.6rem; margin-bottom: 8px; }
+.accueil .sous-titre { color: #555; margin-bottom: 30px; text-align: center; }
+
+.hero-titre    { text-align: center; width: 100%; }
+.hero-sous-titre { text-align: center; width: 100%; }
+.menu-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* --- Formulaires ------------------------------------------ */
+.formulaire {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+.formulaire h2 { margin-bottom: 6px; }
+.formulaire .sous-titre { color: #666; margin-bottom: 24px; font-size: .9rem; }
+
+.champ { margin-bottom: 16px; }
+.champ label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: .9rem;
+}
+.champ input, .champ select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+.champ input:focus, .champ select:focus {
+    outline: 2px solid #1565c0;
+    border-color: #1565c0;
+}
+
+.actions-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+.formulaire h2 { font-size: 1.4rem; margin-bottom: 4px; }
+.formulaire h3.sous-titre { color: #555; font-size: 1rem; margin-bottom: 20px; font-weight: normal; }
+
+/* --- Listbox (sélection famille/produit) ------------------ */
+.listbox-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+.listbox-section h2 { margin-bottom: 6px; }
+.listbox-section .sous-titre { color: #666; margin-bottom: 20px; }
+.listbox-section select {
+    width: 100%;
+    height: 150px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1rem;
+    padding: 6px;
+    margin-bottom: 20px;
+}
+.actions-listbox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.actions-listbox .btn {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* --- Fiche produit ---------------------------------------- */
+.fiche-produit {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 24px;
+    max-width: 520px;
+    margin: 0 auto;
+    text-align: center;
+}
+.fiche-produit h2 { font-size: 1.4rem; margin-bottom: 4px; }
+.fiche-produit h4 { font-size: 1.1rem; margin: 12px 0 4px; }
+.fiche-produit .produit-famille { color: #666; font-size: .9rem; margin-bottom: 16px; }
+.fiche-produit .form-group { margin-bottom: 12px; text-align: left; }
+.fiche-produit .form-group label { display: block; font-weight: bold; font-size: .9rem; margin-bottom: 4px; }
+.fiche-produit .form-group input { width: 100%; padding: 8px 10px; border: 1px solid #bbb; border-radius: 5px; font-size: 1rem; }
+.fiche-produit img {
+    max-width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-bottom: 14px;
+}
+.fiche-produit .prix { font-size: 1.4rem; font-weight: bold; color: #1565c0; }
+
+/* --- Facture ---------------------------------------------- */
+.facture {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 30px;
+    max-width: 640px;
+    margin: 0 auto;
+}
+.facture-entete { margin-bottom: 20px; }
+.facture-entete h3 { font-size: 1.1rem; }
+.facture-entete p  { color: #555; font-size: .9rem; }
+
+.facture table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: .95rem;
+}
+.facture table th {
+    background: #1a237e;
+    color: #fff;
+    padding: 10px;
+    text-align: left;
+}
+.facture table td { padding: 9px 10px; border-bottom: 1px solid #eee; }
+.facture table tr:last-child td { border-bottom: none; }
+
+.facture-totaux { text-align: right; font-size: 1rem; }
+.facture-totaux p { margin-bottom: 4px; }
+.facture-totaux .total-ttc { font-size: 1.2rem; font-weight: bold; color: #1a237e; }
+
+.facture-message { text-align: center; font-style: italic; color: #555; margin-top: 20px; }
+
+/* --- Tableau admin ---------------------------------------- */
+.table-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: .95rem;
+}
+.table-admin th {
+    background: #6a1b9a;
+    color: #fff;
+    padding: 11px 14px;
+    text-align: left;
+}
+.table-admin td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+.table-admin tr:last-child td { border-bottom: none; }
+.table-admin tr:hover td { background: #f3e5f5; }
+
+/* --- Page vente (famille / produit) ----------------------- */
+.page-vente {
+    max-width: 520px;
+    margin: 30px auto;
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+}
+.page-vente h2 { font-size: 1.5rem; margin-bottom: 4px; }
+.page-vente h3 { color: #555; font-size: 1rem; margin-bottom: 20px; }
+
+.listbox-container { margin-bottom: 20px; }
+.listbox {
+    width: 100%;
+    height: 160px;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    font-size: 1rem;
+    padding: 6px;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+.btn-group .btn { max-width: 100%; }
+
+/* --- Erreur 404 ------------------------------------------- */
+.erreur-404 { text-align: center; padding: 60px 20px; }
+.erreur-404 h2 { font-size: 2rem; margin-bottom: 12px; }
+.erreur-404 p  { color: #666; margin-bottom: 24px; }
